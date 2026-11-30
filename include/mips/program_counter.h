@@ -1,5 +1,5 @@
 // Assigned to: Zunain Nazir.
-// Blueprint: the current instruction byte address and sequential advancement.
+// Stores the current instruction byte address and handles sequential advancement.
 #pragma once
 
 #include <cstdint>

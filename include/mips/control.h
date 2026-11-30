@@ -1,5 +1,5 @@
 // Assigned to: Zunain Nazir.
-// Blueprint: processor control signals and branch/jump address selection.
+// Processor control signals and branch/jump address selection.
 #pragma once
 
 #include "mips/alu.h"
@@ -11,7 +11,8 @@
 namespace mips {
 
 struct ControlSignals {
-    ALUOperation aluOperation{};
+    // Use the feature branch's existing ALUOp enum with main's signal structure.
+    ALUOp aluOperation{};
     bool registerWrite{};
     bool memoryRead{};
     bool memoryWrite{};
