@@ -1,5 +1,20 @@
 # CS3339 Fall 2026 – Project Proposal - MIPS Simulator
 
+## Run the current implementation
+
+The merged simulator supports the proposal's R/I/J instruction set, assembly
+labels, branches/jumps, immediate arithmetic, and data-memory loads/stores.
+
+```sh
+make
+make test
+./demo --asm examples/control_flow.asm
+```
+
+See [setup and supported syntax](SETUP.md), [current architecture](docs/architecture.md),
+and [test coverage](tests/README.md). The proposal below records the original plan;
+the linked implementation documents describe current behavior and limitations.
+
 ## Team Members
 - Timothy Sparks
 - Tony McFarlan

@@ -5,7 +5,7 @@
 #include "mips/instruction_memory.h"
 #include "mips/program_counter.h"
 #include "mips/registers.h"
-#include "mips/assembler.h"
+#include "mips/memory.h"
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -13,15 +13,18 @@
 
 struct ExecutionTrace {
     uint32_t pcBefore, pcAfter;
-    DecodedRType decoded;
+    DecodedInstruction decoded;
     ALUOp operation;
     uint32_t operandA, operandB, result;
     bool zero, regWrite;
     std::string assembly;
     mips::ControlSignals control;
+    unsigned destinationRegister{};
+    bool branchTaken{};
+    uint32_t memoryAddress{}, memoryValue{};
 };
 
-// A single-cycle R-type execution slice, not a pipelined or complete CPU.
+// Single-cycle execution of the supported R/I/J subset; no branch delay slots.
 // Owns instruction memory and a separate program-counter component.
 class SingleCycleCPU {
 public:
@@ -29,6 +32,7 @@ public:
     RegisterFile registers;
     InstructionMemory instructions;
     uint32_t pc() const;
+    const mips::Memory& dataMemory() const;
     void loadProgram(const std::vector<uint32_t>& words,
                      uint32_t base = InstructionMemory::kTextBase);
     void loadProgramFile(const std::string& path,
@@ -39,9 +43,12 @@ public:
     ExecutionTrace stepRType(uint32_t instruction); // legacy direct-word API
 
 private:
+    ExecutionTrace execute(uint32_t instruction);
     // Assigned to: Zunain Nazir.
     mips::ProgramCounter programCounter_;
     mips::ControlUnit control_;
+    mips::InstructionDecoder decoder_;
+    mips::Memory dataMemory_;
 };
 
 const char* aluOpName(ALUOp op);

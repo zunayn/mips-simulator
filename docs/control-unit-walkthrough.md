@@ -1,5 +1,9 @@
 # Zunain's next component: the control unit
 
+> Historical milestone/design guide. The merged R/I/J simulator now implements more
+> than this snapshot. See [current architecture](architecture.md) and
+> [setup instructions](../SETUP.md) for supported behavior and commands.
+
 The program counter stores an address. The control unit decides what an instruction
 requires, including which address should come next. CPU uses those decisions to
 coordinate the registers, ALU, memory, and program counter.

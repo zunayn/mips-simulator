@@ -1,9 +1,11 @@
 // Assigned to: Timothy Sparks.
 #include "mips/parser.h"
+#include "mips/assembler.h"
 
 namespace mips {
 
-// TODO (Timothy Sparks): implement assembly parsing, labels, and instruction encoding.
-// Blueprint only: method definitions are intentionally absent.
+std::vector<std::uint32_t> InstructionParser::parse(std::istream& assembly) const {
+    return assemble(assembly);
+}
 
 } // namespace mips

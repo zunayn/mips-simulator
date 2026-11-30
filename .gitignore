@@ -9,3 +9,4 @@ test_control
 
 /memory_test
 /test_assembler
+/test_execution

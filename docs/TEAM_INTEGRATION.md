@@ -1,50 +1,37 @@
-# Team integration and Git workflow
+# Team integration status
 
-## Who owns what
+The former `feature/single-cycle-datapath` and `parse_instructions` branches are
+merged into main alongside Haddon's data-memory implementation. The shared headers
+remain in `include/mips/` with `.h` extensions.
 
-- **Your responsibility:** 32-entry register file, R-type ALU control, 13 ALU operations, Zero flag, signed-vs-unsigned cases and regression tests. Your CPU integration glue demonstrates these modules.
-- **Timothy:** final decoder implementation and the decoded-field contract. Discuss whether he will also own main control.
-- **Whole team:** instruction memory, PC, main-control signals, data memory, immediate/branch/jump paths, and overall testing according to assigned roles. Do not assume the reference instruction-memory scaffold is the team's final design.
+## Responsibilities
 
-## API boundary to agree on
+- Timothy: assembler/parser, instruction formats, and R/I/J decoding.
+- Tony: registers, ALU, arithmetic/logical semantics and regression tests.
+- Haddon: data memory, word access, address validation, and load/store behavior.
+- Zunain: PC, control signals, branch/jump execution, link writeback, and CPU coordination.
+- Everyone: integration checks, reference comparisons, documentation, report, and demo.
 
-```cpp
-struct DecodedRType {
-    uint32_t raw;
-    unsigned opcode, rs, rt, rd, shamt, funct;
-};
-DecodedRType decodeRType(uint32_t word);
-ALUOp aluOpFromFunct(unsigned funct);
-ALUResult aluEvaluate(ALUOp op, uint32_t lhs, uint32_t rhs, unsigned shamt);
-uint32_t RegisterFile::read(unsigned index) const;
-void RegisterFile::write(unsigned index, uint32_t value);
-```
+## Shared interfaces
 
-For future I/J instructions, design a more general decoder output instead of forcing I/J encodings into `DecodedRType`.
+`mips::InstructionDecoder::decode` returns an owning pointer to an R/I/J instruction.
+`ControlUnit` consumes that interface to generate signals and next addresses.
+`SingleCycleCPU` executes the selected paths and produces a format-aware trace.
+`mips::assemble` supports an optional text base; use the same base when loading.
+`InstructionParser::parse` delegates to the assembler at the default text base.
 
-## Safe local integration
+The original `decodeRType`, `encodeRType`, and `stepRType` functions remain available
+for existing component tests. They intentionally keep their R-type-only contract.
+The register/ALU APIs retain their working feature-branch names; do not reintroduce
+incompatible placeholder classes from the old scaffold during future merges.
 
-```bash
-# From the actual team repository, not from a parent starter folder:
-git status
-git switch -c feature/single-cycle-program-memory
-# Review/copy selected source, tests, and docs into this checkout.
-git diff --stat
-make clean && make && make test
-# When both owners approve changes:
-git add include src tests examples docs Makefile SETUP.md .gitignore
-git commit -m "Integrate single-cycle instruction memory and R-type datapath"
-```
+## Remaining team work
 
-Avoid a blind recursive `cp` if teammates have modified the same files. Share a pull request and merge only after the decoder/control interfaces agree. Do not commit executables.
+The proposed starting instruction set executes end to end. Remaining verification
+and deliverables include documented MARS comparisons, any instructor-specific input
+requirements, the final report, and rehearsing the demo. Optional ISA additions,
+GUI visualization, or pipelining are separate scope decisions.
 
-## Follow-on single-cycle work
-
-1. Add main control (`RegDst`, `RegWrite`, `ALUSrc`, `MemRead`, `MemWrite`, `MemToReg`, `Branch`, `Jump`, `ALUOp`).
-2. Extend the decoder to I/J instruction formats and immediate extension.
-3. Add data memory, address alignment rules, `lw` and `sw`.
-4. Add branch target calculation and PC-select mux; test `beq` and `bne`.
-5. Integrate all instruction types into one processor step, and draw a complete single-cycle datapath diagram.
-6. Verify instruction programs against MARS results and write final integration tests.
-
-Only implement features your professor's rubric and team scope require. Do not add a pipeline unless the requirements change.
+Before sharing a change, run `make test` and the control-flow assembly example.
+Keep executable artifacts out of commits. See [architecture](architecture.md) and
+[setup](../SETUP.md) for the current behavior; earlier milestone guides are historical.

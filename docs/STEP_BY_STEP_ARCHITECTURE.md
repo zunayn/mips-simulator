@@ -1,5 +1,9 @@
 # Single-Cycle MIPS Simulator — Step-by-Step Architecture Guide
 
+> Historical milestone/design guide. The merged R/I/J simulator now implements more
+> than this snapshot. See [current architecture](architecture.md) and
+> [setup instructions](../SETUP.md) for supported behavior and commands.
+
 **Course:** CS 3339 Computer Architecture
 
 **Project:** 32-bit MIPS single-cycle processor simulator (R-type subset)

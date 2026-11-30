@@ -1,5 +1,9 @@
 # MIPS simulator: implementation spec and pseudocode
 
+> Historical milestone/design guide. The merged R/I/J simulator now implements more
+> than this snapshot. See [current architecture](architecture.md) and
+> [setup instructions](../SETUP.md) for supported behavior and commands.
+
 This guide turns the existing interfaces into a proposed implementation contract
 for Timothy Sparks, Tony McFarlan, Haddon Stauffer, and Zunain Nazir. It describes
 what to build; it does not mean the scaffold already implements these features.

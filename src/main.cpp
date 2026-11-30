@@ -35,9 +35,9 @@ int main(int argc, char** argv) {
             cpu.loadProgram({static_cast<uint32_t>(parsed)});
         } else {
             throw std::invalid_argument(
-                "Usage: ./demo [--file examples/program.hex | --asm examples/program.asm | --word 0x012A4020]");
+                "Usage: ./demo [--file examples/program.hex | --asm examples/control_flow.asm | --word 0x012A4020]");
         }
-        std::cout << "Single-cycle MIPS: sequential instruction-memory demo\n";
+        std::cout << "Single-cycle MIPS: R/I/J instruction execution (no delay slots)\n";
         const auto traces = cpu.run();
         for (std::size_t i = 0; i < traces.size(); ++i)
             std::cout << "--- Instruction " << i+1 << " (one simulated clock cycle) ---\n"
@@ -47,6 +47,8 @@ int main(int argc, char** argv) {
                   << " $t3=" << cpu.registers.read(11)
                   << " $t4=" << cpu.registers.read(12)
                   << " $t5=" << cpu.registers.read(13) << '\n';
+        cpu.registers.dump(std::cout);
+        cpu.dataMemory().display(std::cout);
     } catch (const std::exception& error) {
         std::cerr << "Stopped: " << error.what() << '\n';
         return 1;

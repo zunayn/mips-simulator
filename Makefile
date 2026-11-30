@@ -36,22 +36,26 @@ test_control: tests/test_control.cpp $(CORE) $(HEADERS)
 test_assembler: tests/test_assembler.cpp $(CORE) $(HEADERS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/test_assembler.cpp $(CORE) -o $@
 
+test_execution: tests/test_execution.cpp $(CORE) $(HEADERS)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/test_execution.cpp $(CORE) -o $@
+
 memory_test: tests/memory_test.cpp src/memory.cpp include/mips/memory.h
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/memory_test.cpp src/memory.cpp -o $@
 
 run: demo
 	./demo
 
-test: test_core test_integration test_program test_program_counter test_control test_assembler memory_test
+test: test_core test_integration test_program test_program_counter test_control test_assembler test_execution memory_test
 	./test_core
 	./test_integration
 	./test_program
 	./test_program_counter
 	./test_control
 	./test_assembler
+	./test_execution
 	./memory_test
 
 clean:
-	rm -f demo test_core test_integration test_program test_program_counter test_control test_assembler memory_test build/mips-simulator
+	rm -f demo test_core test_integration test_program test_program_counter test_control test_assembler test_execution memory_test build/mips-simulator
 
 rebuild: clean all test

@@ -5,7 +5,7 @@
 #include <vector>
 
 // Read-only, word-addressable MIPS instruction memory (text segment).
-// This milestone supports sequential R-type programs; no branches/jumps yet.
+// Stores encoded R/I/J instructions; CPU control determines the next fetch address.
 class InstructionMemory {
 public:
     static constexpr uint32_t kTextBase = 0x00400000u;
