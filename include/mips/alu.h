@@ -1,5 +1,4 @@
 #pragma once
-// Assigned to: Tony McFarlan.
 #include <cstdint>
 
 class RegisterFile;

@@ -1,5 +1,4 @@
 #pragma once
-// Assigned to: Tony McFarlan.
 #include <array>
 #include <cstdint>
 #include <iosfwd>

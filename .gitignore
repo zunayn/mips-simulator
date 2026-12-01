@@ -1,8 +1,12 @@
+/build/
 demo
-build/
 test_core
 test_integration
 test_program
 test_program_counter
 test_control
 .DS_Store
+
+/memory_test
+/test_assembler
+/test_execution

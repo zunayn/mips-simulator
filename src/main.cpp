@@ -1,3 +1,4 @@
+#include "mips/assembler.h"
 #include "mips/cpu.h"
 #include <cstdint>
 #include <exception>
@@ -23,6 +24,8 @@ int main(int argc, char** argv) {
             });
         } else if (argc == 3 && std::string(argv[1]) == "--file") {
             cpu.loadProgramFile(argv[2]);
+        } else if (argc == 3 && std::string(argv[1]) == "--asm") {
+            cpu.loadProgram(mips::assembleFile(argv[2]));
         } else if (argc == 3 && std::string(argv[1]) == "--word") {
             const std::string input(argv[2]);
             std::size_t consumed = 0;
@@ -31,9 +34,10 @@ int main(int argc, char** argv) {
                 throw std::invalid_argument("Expected a 32-bit hexadecimal word");
             cpu.loadProgram({static_cast<uint32_t>(parsed)});
         } else {
-            throw std::invalid_argument("Usage: ./demo [--file examples/program.hex | --word 0x012A4020]");
+            throw std::invalid_argument(
+                "Usage: ./demo [--file examples/program.hex | --asm examples/control_flow.asm | --word 0x012A4020]");
         }
-        std::cout << "Single-cycle MIPS: sequential instruction-memory demo\n";
+        std::cout << "Single-cycle MIPS: R/I/J instruction execution (no delay slots)\n";
         const auto traces = cpu.run();
         for (std::size_t i = 0; i < traces.size(); ++i)
             std::cout << "--- Instruction " << i+1 << " (one simulated clock cycle) ---\n"
@@ -43,6 +47,8 @@ int main(int argc, char** argv) {
                   << " $t3=" << cpu.registers.read(11)
                   << " $t4=" << cpu.registers.read(12)
                   << " $t5=" << cpu.registers.read(13) << '\n';
+        cpu.registers.dump(std::cout);
+        cpu.dataMemory().display(std::cout);
     } catch (const std::exception& error) {
         std::cerr << "Stopped: " << error.what() << '\n';
         return 1;

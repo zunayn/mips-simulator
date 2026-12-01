@@ -1,5 +1,4 @@
 // Assigned to: Zunain Nazir.
-// Assigned to: Zunain Nazir.
 // Processor control signals and branch/jump address selection.
 #pragma once
 
