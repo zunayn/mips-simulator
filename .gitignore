@@ -1,2 +1,8 @@
-# Assigned to: Timothy Sparks, Tony McFarlan, Haddon Stauffer, Zunain Nazir (shared project setup).
-/build/
+demo
+build/
+test_core
+test_integration
+test_program
+test_program_counter
+test_control
+.DS_Store

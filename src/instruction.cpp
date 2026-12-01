@@ -1,9 +1,18 @@
-// Assigned to: Timothy Sparks.
+// Assigned to: Timothy Sparks (shared instruction-format interface from main).
 #include "mips/instruction.h"
 
 namespace mips {
 
-// TODO (Timothy Sparks): implement instruction-format methods and field documentation.
-// Blueprint only: method definitions are intentionally absent.
+InstructionFormat RTypeInstruction::format() const {
+    return InstructionFormat::RType;
+}
+
+InstructionFormat ITypeInstruction::format() const {
+    return InstructionFormat::IType;
+}
+
+InstructionFormat JTypeInstruction::format() const {
+    return InstructionFormat::JType;
+}
 
 } // namespace mips

@@ -1,20 +1,17 @@
-// Assigned to: Tony McFarlan.
-// Blueprint: 32 registers, register access, and the zero-register rule.
 #pragma once
-
+// Assigned to: Tony McFarlan.
 #include <array>
 #include <cstdint>
+#include <iosfwd>
 
-namespace mips {
-
+// MIPS32 general-purpose register bank. Register 0 is hardwired to zero.
 class RegisterFile {
 public:
+    RegisterFile();
+    uint32_t read(unsigned index) const;
+    void write(unsigned index, uint32_t value);
     void reset();
-    std::uint32_t read(std::uint8_t index) const;
-    void write(std::uint8_t index, std::uint32_t value);
-
+    void dump(std::ostream& out) const;
 private:
-    std::array<std::uint32_t, 32> registers_{};
+    std::array<uint32_t, 32> values_{};
 };
-
-} // namespace mips
