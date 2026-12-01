@@ -24,10 +24,16 @@ void validateWordAccess(std::uint32_t address, std::size_t sizeBytes) {
 
 // Memory::initialize - allocates the mem and fills w 0s
 void Memory::initialize(std::size_t sizeBytes) {
-    constexpr std::uint64_t maxBytes = std::uint64_t{1} << 32;
-    if (sizeBytes == 0 || sizeBytes % 4 != 0 || sizeBytes > maxBytes) {
+    if (sizeBytes == 0 || sizeBytes % 4 != 0) {
         throw std::invalid_argument("Memory size must be a positive multiple of 4, at most 2^32 bytes");
     }
+#if SIZE_MAX > UINT32_MAX
+    // A 32-bit size_t cannot represent a value larger than 2^32, so compile
+    // this upper-bound check only on platforms where it can be meaningful.
+    if (sizeBytes > (std::uint64_t{1} << 32)) {
+        throw std::invalid_argument("Memory size must be a positive multiple of 4, at most 2^32 bytes");
+    }
+#endif
     bytes_.assign(sizeBytes, 0);
 }
 
